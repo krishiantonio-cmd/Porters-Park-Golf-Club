@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportShield · Prepared for Porters Park Golf Club</title>
+<meta name="description" content="An introduction to SportShield, prepared for Ian, General Manager at Porters Park Golf Club.">
+<style>
+  :root {
+    --ink: #1a2e23;
+    --ink-soft: #24392d;
+    --cream: #f6f3ea;
+    --cream-dim: rgba(246,243,234,0.62);
+    --cream-faint: rgba(246,243,234,0.38);
+    --brass: #c9a04e;
+    --brass-soft: rgba(201,160,78,0.18);
+    --line: rgba(246,243,234,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Source Serif Pro', Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
+
+  .sans { font-family: 'Inter', -apple-system, sans-serif; }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+  .brand span { color: var(--brass); }
+  .prepared-for {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    text-align: right;
+    color: var(--cream-dim);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .prepared-for b { color: var(--cream); font-weight: 600; }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 9vh 6vw 7vh;
+    max-width: 1100px;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--brass);
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 16ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--brass);
+  }
+  .hero-sub {
+    margin-top: 26px;
+    font-size: 1.08rem;
+    color: var(--cream-dim);
+    max-width: 46ch;
+  }
+  .signature-block {
+    margin-top: 48px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--cream-faint);
+    letter-spacing: 0.04em;
+  }
+  .signature-block b {
+    display: block;
+    color: var(--brass);
+    font-size: 0.95rem;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ===== Sections shared ===== */
+  section { padding: 6vh 6vw; border-top: 1px solid var(--line); }
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 500;
+    max-width: 22ch;
+    margin-bottom: 14px;
+  }
+  .section-intro {
+    color: var(--cream-dim);
+    max-width: 56ch;
+    font-size: 1.02rem;
+  }
+
+  /* ===== Provider vs broker comparison ===== */
+  .compare-wrap {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .compare-col {
+    padding: 36px 32px;
+  }
+  .compare-col.them {
+    border-right: 1px solid var(--line);
+  }
+  .compare-col.us {
+    background: var(--ink-soft);
+  }
+  .compare-head {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    color: var(--cream-faint);
+  }
+  .compare-col.us .compare-head { color: var(--brass); }
+  .compare-row {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.96rem;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-icon {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    flex-shrink: 0;
+    width: 20px;
+    color: var(--cream-faint);
+  }
+  .compare-col.us .compare-icon { color: var(--brass); }
+  .compare-row p { color: var(--cream-dim); }
+  .compare-col.us .compare-row p { color: var(--cream); }
+
+  @media (max-width: 760px) {
+    .compare-wrap { grid-template-columns: 1fr; }
+    .compare-col.them { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+
+  /* ===== Stats row ===== */
+  .stats-row {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .stat {
+    border-left: 1px solid var(--brass);
+    padding-left: 20px;
+  }
+  .stat-num {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--brass);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem;
+    color: var(--cream-dim);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  @media (max-width: 760px) {
+    .stats-row { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 900px) {
+    .stats-row[style*="repeat(4"] { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== Risk grid ===== */
+  .risk-grid {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .risk-card {
+    background: var(--ink);
+    padding: 28px 26px;
+  }
+  .risk-head {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 14px;
+  }
+  .risk-card h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .risk-card p {
+    color: var(--cream-dim);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  @media (max-width: 900px) {
+    .risk-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .risk-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Timeline / renewal section ===== */
+  .timeline {
+    margin-top: 5vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 28px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-when {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem;
+    letter-spacing: 0.06em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .timeline-what p { color: var(--cream-dim); margin-top: 6px; }
+  .timeline-what h3 { font-size: 1.08rem; font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* ===== Note section ===== */
+  .note {
+    background: var(--ink-soft);
+  }
+  .note-inner {
+    max-width: 62ch;
+  }
+  .quote-mark {
+    font-size: 3rem;
+    color: var(--brass);
+    line-height: 1;
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Source Serif Pro', serif;
+  }
+  .note-inner p {
+    color: var(--cream-dim);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+  }
+  .note-inner p:last-of-type { margin-bottom: 0; }
+
+  .contact {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .who-am-i {
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .who-am-i span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .contact-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: var(--cream-dim);
+  }
+  .contact-line b { color: var(--cream); }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 28px 6vw;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.74rem;
+    color: var(--cream-faint);
+    border-top: 1px solid var(--line);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== Reveal animation ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 0.8s ease forwards;
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero .reveal:nth-child(1) { animation-delay: 0.05s; }
+  .hero .reveal:nth-child(2) { animation-delay: 0.18s; }
+  .hero .reveal:nth-child(3) { animation-delay: 0.3s; }
+  .hero .reveal:nth-child(4) { animation-delay: 0.42s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Sport<span>Shield</span></div>
+    <div class="prepared-for">
+      Prepared for
+      <b>Ian</b>
+      <span style="font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,243,234,0.45);">Porters Park Golf Club</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow reveal">Sports specialist insurance</div>
+    <h1 class="reveal">Cover built for golf clubs, <em>from the people who underwrite it</em>.</h1>
+    <p class="hero-sub reveal">A short overview following our call, so you and your broker have something concrete to weigh up ahead of your October renewal.</p>
+    <div class="signature-block reveal">
+      Anne, SportShield
+      <b>For your October renewal review</b>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Why this is different</div>
+    <h2>You said you work with a broker. Here's the distinction that matters.</h2>
+    <p class="section-intro">Most quotes a broker receives are from other brokers, repackaging the same handful of underwriters. SportShield sits a step earlier in that chain.</p>
+
+    <div class="compare-wrap">
+      <div class="compare-col them">
+        <div class="compare-head">A typical broker quote</div>
+        <div class="compare-row"><span class="compare-icon">—</span><p>Submits your risk to several underwriters and returns the best response</p></div>
+        <div class="compare-row"><span class="compare-icon">—</span><p>General commercial policy wording, adapted for sports clubs</p></div>
+        <div class="compare-row"><span class="compare-icon">—</span><p>Limited room to negotiate cover terms directly</p></div>
+        <div class="compare-row"><span class="compare-icon">—</span><p>Claims handled through a chain of intermediaries</p></div>
+      </div>
+      <div class="compare-col us">
+        <div class="compare-head">SportShield</div>
+        <div class="compare-row"><span class="compare-icon">+</span><p>We are the underwriter — cover is built and priced by us, not sourced from us</p></div>
+        <div class="compare-row"><span class="compare-icon">+</span><p>Policy wording written specifically for golf clubs, not adapted from general commercial cover</p></div>
+        <div class="compare-row"><span class="compare-icon">+</span><p>Direct conversation with our underwriting team on cover and price</p></div>
+        <div class="compare-row"><span class="compare-icon">+</span><p>Claims handled by the people who wrote the policy</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Where general policies fall short</div>
+    <h2>Golf clubs carry risks that standard commercial cover wasn't built around.</h2>
+    <p class="section-intro">A policy adapted from a generic commercial template tends to treat a golf club like any other site with a car park and an office. The risks below are specific to how a club actually operates, and they're where gaps and overpayment both tend to hide.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-head">On the course</div>
+        <h3>Player and visitor liability</h3>
+        <p>Stray balls, divots, and course-condition incidents involving members, visitors, or neighbouring properties — an area general policies often cap low or exclude in the small print.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head">Equipment</div>
+        <h3>Greenkeeping machinery and buggies</h3>
+        <p>Mowers, tractors, and buggy fleets represent real capital value and real breakdown risk. Cover written for an office doesn't reflect what it actually costs to keep a course playable.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head">Clubhouse</div>
+        <h3>Bar, catering, and function liability</h3>
+        <p>Licensed premises, events, weddings, and catering carry their own liability profile — different from a typical office or retail unit, and easy to underinsure in a bundled policy.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head">Weather and grounds</div>
+        <h3>Course damage and business interruption</h3>
+        <p>Flooding, storm damage, and tree loss affect playability and income directly. A policy that treats the course as "land" rather than the club's main asset can miss this entirely.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head">People</div>
+        <h3>Staff, volunteers, and committee cover</h3>
+        <p>Greenkeeping staff, seasonal workers, and committee members each carry distinct liability and employment considerations that general policies often lump together.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head">Retail</div>
+        <h3>Pro shop stock and equipment</h3>
+        <p>Stock, hire equipment, and members' property in storage (lockers, trolleys, clubs) sit outside standard contents cover and are easy to leave underinsured.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">The advantage of working direct</div>
+    <h2>One conversation, four things that change.</h2>
+    <p class="section-intro">Because SportShield underwrites directly rather than placing your risk with someone else, each of the gaps above is addressed by design rather than left to the small print.</p>
+
+    <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="stat">
+        <div class="stat-num">Cover</div>
+        <div class="stat-label">Policy wording built for golf clubs from the ground up, not a general policy with sports endorsements added on</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Pricing</div>
+        <div class="stat-label">Reflects how Porters Park is actually run, not a generic banding applied across all clubs of a similar size</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Claims</div>
+        <div class="stat-label">Handled by the team that wrote the policy, not passed through a chain of intermediaries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Guidance</div>
+        <div class="stat-label">Practical risk advice on the areas above from people who work with golf clubs day to day</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">What we'd actually do</div>
+    <h2>A free review of your current cover, no obligation either way.</h2>
+    <p class="section-intro">Trevor Roberts, our CEO, comes from an underwriting background. He'll look at what Porters Park currently has in place and tell you plainly whether SportShield can do better — on cover, on price, or both. If the answer is no, you'll know that too.</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">15 min</div>
+        <div class="stat-label">A direct call with Trevor — enough time to know if a fuller comparison is worth running</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Free</div>
+        <div class="stat-label">No cost or commitment to review your existing policy against what we'd offer</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1899</div>
+        <div class="stat-label">The year Porters Park was founded — a club with a long history deserves cover built around it, not adapted to it</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Timing</div>
+    <h2>October is close enough to start looking now.</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-when">Now</div>
+        <div class="timeline-what">
+          <h3>Pass this on, or take 15 minutes with Trevor</h3>
+          <p>Either route works. If your broker wants to take a look first, that's a sensible starting point — the comparison stands on its own.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">Late summer</div>
+        <div class="timeline-what">
+          <h3>Renewal market gets busy</h3>
+          <p>Brokers and underwriters are at their most stretched in the run-up to autumn renewals. A head start means a proper comparison, not a rushed one.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">October</div>
+        <div class="timeline-what">
+          <h3>Renewal decision</h3>
+          <p>Whether or not SportShield is part of it, the aim is simply that the comparison has been made properly before the date arrives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note">
+    <div class="note-inner reveal">
+      <span class="quote-mark">"</span>
+      <p>Ian, as discussed, here's a short overview of SportShield to pass on to your broker, or to use yourself if it's useful before that conversation.</p>
+      <p>The main thing worth knowing is that we underwrite directly. That's the bit that's easy to miss in a quick call, and it's the reason the comparison is usually worth making even alongside an existing broker relationship.</p>
+      <p>If it's useful, I'd still suggest a short call with Trevor. Fifteen minutes is enough for him to give you a straight answer on whether it's worth taking further, no pressure either way.</p>
+
+      <div class="contact">
+        <div class="who-am-i">
+          Anne
+          <span>SportShield · Golf Club Specialist</span>
+        </div>
+        <div class="contact-line"><b>Email</b>&nbsp;&nbsp;hello@sportshieldpro.com</div>
+        <div class="contact-line"><b>Web</b>&nbsp;&nbsp;sportshield.co.uk</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Trading style of Exchequer Risk Management · Prepared for Porters Park Golf Club · June 2026
+  </footer>
+
+</body>
+</html>
